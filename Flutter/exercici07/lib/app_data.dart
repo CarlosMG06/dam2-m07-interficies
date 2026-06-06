@@ -17,7 +17,7 @@ class AppData extends ChangeNotifier {
   IOClient? _ioClient;
   HttpClient? _httpClient;
   StreamSubscription<String>? _streamSubscription;
-  final StringBuffer _responseBuffer = StringBuffer();  // Optimización
+  final StringBuffer _responseBuffer = StringBuffer(); // Optimización
 
   final List<Drawable> drawables = [];
 
@@ -52,7 +52,7 @@ class AppData extends ChangeNotifier {
   Future<void> callStream({required String question}) async {
     _isInitial = false;
     setLoading(true);
-    _responseBuffer.clear();  // Limpiar antes de nueva llamada
+    _responseBuffer.clear(); // Limpiar antes de nueva llamada
     _responseText = "";
 
     try {
@@ -62,8 +62,8 @@ class AppData extends ChangeNotifier {
       );
 
       request.headers.addAll({'Content-Type': 'application/json'});
-      request.body =
-          jsonEncode({'model': 'llama3.2:3b', 'prompt': question, 'stream': true});
+      request.body = jsonEncode(
+          {'model': 'llama3.2:3b', 'prompt': question, 'stream': true});
 
       var streamedResponse = await _client!.send(request);
       int chunkCount = 0;
@@ -72,7 +72,7 @@ class AppData extends ChangeNotifier {
         var jsonResponse = jsonDecode(value);
         var jsonResponseStr = jsonResponse['response'];
         _responseBuffer.write(jsonResponseStr);
-        
+
         // Actualizar UI cada 10 chunks para no sobrecargar
         chunkCount++;
         if (chunkCount % 10 == 0) {
@@ -149,7 +149,8 @@ class AppData extends ChangeNotifier {
       "messages": [
         {"role": "user", "content": userPrompt}
       ],
-      "tools": tools
+      "tools": tools,
+      "temperature": 0.3
     };
 
     try {
@@ -207,10 +208,16 @@ class AppData extends ChangeNotifier {
 
   // Safe color extraction that handles null values
   Color extractColor(dynamic parameters) {
-    final red = parseDouble(parameters['colorRed'] ?? parameters['r'] ?? 0).toInt().clamp(0, 255);
-    final green = parseDouble(parameters['colorGreen'] ?? parameters['g'] ?? 0).toInt().clamp(0, 255);
-    final blue = parseDouble(parameters['colorBlue'] ?? parameters['b'] ?? 0).toInt().clamp(0, 255);
-    
+    final red = parseDouble(parameters['colorRed'] ?? parameters['r'] ?? 0)
+        .toInt()
+        .clamp(0, 255);
+    final green = parseDouble(parameters['colorGreen'] ?? parameters['g'] ?? 0)
+        .toInt()
+        .clamp(0, 255);
+    final blue = parseDouble(parameters['colorBlue'] ?? parameters['b'] ?? 0)
+        .toInt()
+        .clamp(0, 255);
+
     if (red != 0 || green != 0 || blue != 0) {
       return Color.fromARGB(255, red, green, blue);
     }
@@ -229,8 +236,7 @@ class AppData extends ChangeNotifier {
 
     switch (name) {
       case 'draw_circle':
-        if (parameters['x'] != null &&
-            parameters['y'] != null) {
+        if (parameters['x'] != null && parameters['y'] != null) {
           _processDrawCircle(parameters);
         } else {
           print("Missing circle properties: $parameters");
@@ -258,7 +264,7 @@ class AppData extends ChangeNotifier {
           print("Missing rectangle properties: $parameters");
         }
         break;
-      
+
       case 'draw_text':
         if (parameters['text'] != null &&
             parameters['x'] != null &&
@@ -268,23 +274,23 @@ class AppData extends ChangeNotifier {
           print("Missing text properties: $parameters");
         }
         break;
-      
+
       case 'select_drawables':
         _processSelectDrawables(parameters);
         break;
-        
+
       case 'delete_selected':
         _processDeleteSelected();
         break;
-        
+
       case 'delete_drawables':
         _processDeleteDrawables(parameters);
         break;
-        
+
       case 'modify_selected':
         _processModifySelected(parameters);
         break;
-      
+
       case 'clear_selection':
         selectionManager.clearSelection();
         break;
@@ -306,20 +312,22 @@ class AppData extends ChangeNotifier {
   void _processDrawCircle(dynamic parameters) {
     final dx = parseDouble(parameters['x'] ?? 0);
     final dy = parseDouble(parameters['y'] ?? 0);
-    
+
     double radius = parseDouble(parameters['radius'] ?? 10.0);
     double strokeWidth = parseDouble(parameters['strokeWidth'] ?? 2.0);
     Color color = extractColor(parameters);
-    
+
     PaintingStyle style = PaintingStyle.stroke;
     if (parameters['fill'] == true) {
       style = PaintingStyle.fill;
     }
 
     addDrawable(Circle(
-      center: Offset(dx, dy), radius: radius, 
-      strokeWidth: strokeWidth, color: color, style: style
-    ));
+        center: Offset(dx, dy),
+        radius: radius,
+        strokeWidth: strokeWidth,
+        color: color,
+        style: style));
   }
 
   void _processDrawLine(dynamic parameters) {
@@ -333,10 +341,8 @@ class AppData extends ChangeNotifier {
     Color color = extractColor(parameters);
     double strokeWidth = parseDouble(parameters['strokeWidth'] ?? 2.0);
 
-    addDrawable(Line(
-      start: start, end: end, 
-      color: color, strokeWidth: strokeWidth
-    ));
+    addDrawable(
+        Line(start: start, end: end, color: color, strokeWidth: strokeWidth));
   }
 
   void _processDrawRectangle(dynamic parameters) {
@@ -349,36 +355,48 @@ class AppData extends ChangeNotifier {
 
     double strokeWidth = parseDouble(parameters['strokeWidth'] ?? 2.0);
     Color color = extractColor(parameters);
-    
+
     PaintingStyle style = PaintingStyle.stroke;
     if (parameters['fill'] == true) {
       style = PaintingStyle.fill;
     }
 
     addDrawable(Rectangle(
-      topLeft: topLeft, bottomRight: bottomRight,
-      strokeWidth: strokeWidth, color: color, style: style
-    ));
+        topLeft: topLeft,
+        bottomRight: bottomRight,
+        strokeWidth: strokeWidth,
+        color: color,
+        style: style));
   }
 
   void _processDrawText(dynamic parameters) {
     final text = parameters['text'] ?? 'Text';
     // Accept both 'x'/'y' and 'positionX'/'positionY' for flexibility
-    final positionX = parseDouble(parameters['positionX'] ?? parameters['x'] ?? 0);
-    final positionY = parseDouble(parameters['positionY'] ?? parameters['y'] ?? 0);
+    final positionX =
+        parseDouble(parameters['positionX'] ?? parameters['x'] ?? 0);
+    final positionY =
+        parseDouble(parameters['positionY'] ?? parameters['y'] ?? 0);
     final position = Offset(positionX, positionY);
 
     Color color = extractColor(parameters);
     double fontSize = parseDouble(parameters['fontSize'] ?? 14.0);
-    
-    FontWeight fontWeight = (parameters['bold'] == true) ? FontWeight.bold : FontWeight.normal;
-    FontStyle fontStyle = (parameters['italic'] == true) ? FontStyle.italic : FontStyle.normal;
-    String? fontFamily = (parameters['fontFamily'] != null) ? parameters['fontFamily'].toString() : null;
-    
-    addDrawable(TextElement( 
-      text: text, position: position, color: color, fontSize: fontSize, 
-      fontWeight: fontWeight, fontStyle: fontStyle, fontFamily: fontFamily
-    ));
+
+    FontWeight fontWeight =
+        (parameters['bold'] == true) ? FontWeight.bold : FontWeight.normal;
+    FontStyle fontStyle =
+        (parameters['italic'] == true) ? FontStyle.italic : FontStyle.normal;
+    String? fontFamily = (parameters['fontFamily'] != null)
+        ? parameters['fontFamily'].toString()
+        : null;
+
+    addDrawable(TextElement(
+        text: text,
+        position: position,
+        color: color,
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+        fontStyle: fontStyle,
+        fontFamily: fontFamily));
   }
 
   //================//
@@ -390,12 +408,12 @@ class AppData extends ChangeNotifier {
 
   void _processSelectDrawables(Map<String, dynamic> arguments) {
     if (drawables.isEmpty) return;
-    
+
     final bool add = arguments['add'] == true;
     final bool invert = arguments['invert'] == true;
-    
+
     Set<String> toSelect = {};
-    
+
     // Select by type
     if (arguments['type'] != null) {
       final type = arguments['type'].toString().toLowerCase();
@@ -409,40 +427,40 @@ class AppData extends ChangeNotifier {
         if (matches) toSelect.add(d.id);
       }
     }
-    
+
     // Select by color - only if at least one color component is provided
-    if (arguments['colorRed'] != null || 
+    if (arguments['colorRed'] != null ||
         arguments['colorGreen'] != null ||
         arguments['colorBlue'] != null) {
       final targetColor = extractColor(arguments);
-      toSelect.addAll(
-        drawables.where((d) => d.color.toARGB32() == targetColor.toARGB32()).map((d) => d.id)
-      );
+      toSelect.addAll(drawables
+          .where((d) => d.color.toARGB32() == targetColor.toARGB32())
+          .map((d) => d.id));
     }
-    
+
     // If no criteria, select all
     if (toSelect.isEmpty) {
       toSelect.addAll(drawables.map((d) => d.id));
     }
-    
+
     if (invert) {
       final allIds = drawables.map((d) => d.id).toSet();
       toSelect = allIds.difference(toSelect);
     }
-    
+
     if (!add) {
       selectionManager.clearSelection();
     }
-    
+
     for (var id in toSelect) {
       selectionManager.select(id, multiSelect: true);
     }
-    
+
     _responseBuffer.write("\nSelected ${toSelect.length} drawable(s).");
     _responseText = _responseBuffer.toString();
     notifyListeners();
   }
-  
+
   void _processDeleteSelected() {
     final selected = selectionManager.getSelectedDrawables(drawables);
     drawables.removeWhere((d) => selectionManager.isSelected(d.id));
@@ -451,10 +469,10 @@ class AppData extends ChangeNotifier {
     _responseText = _responseBuffer.toString();
     notifyListeners();
   }
-  
+
   void _processDeleteDrawables(Map<String, dynamic> arguments) {
     Set<String> toDelete = {};
-    
+
     if (arguments['type'] != null) {
       final type = arguments['type'].toString().toLowerCase();
       for (var i = 0; i < drawables.length; i++) {
@@ -467,25 +485,27 @@ class AppData extends ChangeNotifier {
         if (matches) toDelete.add(d.id);
       }
     }
-    
+
     // Delete by color - only if at least one color component is provided
-    if (arguments['colorRed'] != null || arguments['colorGreen'] != null || arguments['colorBlue'] != null) {
+    if (arguments['colorRed'] != null ||
+        arguments['colorGreen'] != null ||
+        arguments['colorBlue'] != null) {
       final targetColor = extractColor(arguments);
-      toDelete.addAll(
-        drawables.where((d) => d.color.toARGB32() == targetColor.toARGB32()).map((d) => d.id)
-      );
+      toDelete.addAll(drawables
+          .where((d) => d.color.toARGB32() == targetColor.toARGB32())
+          .map((d) => d.id));
     }
-    
+
     drawables.removeWhere((d) => toDelete.contains(d.id));
     selectionManager.clearSelection();
     _responseBuffer.write("\nDeleted ${toDelete.length} drawable(s).");
     _responseText = _responseBuffer.toString();
     notifyListeners();
   }
-  
 
 // Mètode auxiliar per convertir percentatges a píxels absoluts
-  double resolvePositionValue(dynamic value, double canvasDimension, {bool isX = true}) {
+  double resolvePositionValue(dynamic value, double canvasDimension,
+      {bool isX = true}) {
     if (value is String) {
       // Percentatges
       if (value.endsWith('%')) {
@@ -496,50 +516,54 @@ class AppData extends ChangeNotifier {
       // Intentar parsejar com un número
       return double.tryParse(value) ?? 0;
     }
-    
+
     if (value is num) {
       return value.toDouble();
     }
-    
+
     // Valor de fallback
     return 0;
   }
 
   void _processModifySelected(Map<String, dynamic> arguments) {
     if (_canvasSize == null) {
-      _responseBuffer.write("\nCanvas size not available for relative positioning.");
+      _responseBuffer
+          .write("\nCanvas size not available for relative positioning.");
     }
-    
+
     final selected = selectionManager.getSelectedDrawables(drawables);
     if (selected.isEmpty) {
       _responseBuffer.write("\nNo drawables selected to modify.");
       return;
     }
-    
+
     for (var drawable in selected) {
       // Color - handle null gracefully
-      if (arguments['colorRed'] != null || arguments['colorGreen'] != null || arguments['colorBlue'] != null) {
+      if (arguments['colorRed'] != null ||
+          arguments['colorGreen'] != null ||
+          arguments['colorBlue'] != null) {
         drawable.color = extractColor(arguments);
       }
-      
+
       // Moviment
       if (arguments['moveX'] != null || arguments['moveY'] != null) {
         double deltaX = 0, deltaY = 0;
-        
+
         if (arguments['moveX'] != null && _canvasSize != null) {
           deltaX = resolvePositionValue(arguments['moveX'], _canvasSize!.width);
         }
         if (arguments['moveY'] != null && _canvasSize != null) {
-          deltaY = resolvePositionValue(arguments['moveY'], _canvasSize!.height);
+          deltaY =
+              resolvePositionValue(arguments['moveY'], _canvasSize!.height);
         }
-        
+
         drawable.updatePosition(Offset(deltaX, deltaY), false);
       }
-      
+
       // Posicionament absolut
       if (arguments['setX'] != null || arguments['setY'] != null) {
         double newX = 0, newY = 0;
-        
+
         if (arguments['setX'] != null && _canvasSize != null) {
           newX = resolvePositionValue(arguments['setX'], _canvasSize!.width);
         }
@@ -548,7 +572,7 @@ class AppData extends ChangeNotifier {
         }
         drawable.updatePosition(Offset(newX, newY), true);
       }
-      
+
       // Propietats específiques de cada tipus de Drawable
       if (drawable is Line) {
         if (arguments['strokeWidth'] != null) {
@@ -567,7 +591,7 @@ class AppData extends ChangeNotifier {
           drawable.strokeWidth = parseDouble(arguments['strokeWidth']);
         }
       }
-      
+
       if (drawable is Rectangle) {
         if (arguments['fill'] == true) {
           drawable.style = PaintingStyle.fill;
@@ -576,7 +600,7 @@ class AppData extends ChangeNotifier {
           drawable.strokeWidth = parseDouble(arguments['strokeWidth']);
         }
       }
-      
+
       if (drawable is TextElement) {
         if (arguments['fontSize'] != null) {
           drawable.fontSize = parseDouble(arguments['fontSize']);
@@ -592,19 +616,18 @@ class AppData extends ChangeNotifier {
         }
       }
     }
-    
+
     _responseBuffer.write("\nModified ${selected.length} drawable(s).");
     _responseText = _responseBuffer.toString();
     notifyListeners();
   }
-
 
   void _processGetCanvasInfo() {
     if (_canvasSize == null) {
       _responseBuffer.write("\nCanvas size not available.");
       return;
     }
-    
+
     final info = {
       'canvas_width': _canvasSize!.width,
       'canvas_height': _canvasSize!.height,
@@ -617,10 +640,9 @@ class AppData extends ChangeNotifier {
         'texts': drawables.whereType<TextElement>().length,
       }
     };
-    
+
     _responseBuffer.write("\nCanvas Info: ${jsonEncode(info)}");
     _responseText = _responseBuffer.toString();
     notifyListeners();
   }
-
 }

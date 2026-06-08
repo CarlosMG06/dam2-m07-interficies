@@ -155,87 +155,50 @@ class _CDKButtonState extends State<CDKButton> {
     final isPressed = states.contains(WidgetState.pressed);
     final isFocused = states.contains(WidgetState.focused);
 
-    final baseShadows = <BoxShadow>[
-      BoxShadow(
-        color: CDKTheme.black.withValues(alpha: 0.1),
-        spreadRadius: 0,
-        blurRadius: elevations.softShadowBlur,
-        offset: Offset(0, elevations.softShadowYOffset),
-      )
-    ];
-    if (isFocused && !isDisabled) {
-      baseShadows.add(
-        BoxShadow(
-          color: colors.accent200.withValues(alpha: 0.75),
-          spreadRadius: elevations.focusRingSpread,
-          blurRadius: elevations.focusRingBlur,
-          offset: const Offset(0, 0),
-        ),
-      );
-    }
+    // Windows XP style: flat buttons with thin borders, no shadows
+    final borderColor =
+        isFocused && !isDisabled ? CDKTheme.black : CDKTheme.grey600;
+    final borderWidth = isFocused && !isDisabled ? 2.0 : 1.0;
 
-    final radius = BorderRadius.circular(radii.medium);
+    // Minimal radius for XP look
+    final radius = BorderRadius.circular(2.0);
 
     if (isDisabled) {
       switch (widget.style) {
         case CDKButtonStyle.action:
           return BoxDecoration(
-            color: runtime.isAppFocused ? colors.accent200 : CDKTheme.grey200,
+            color: CDKTheme.grey300,
+            border: Border.all(color: CDKTheme.grey500, width: 1.0),
             borderRadius: radius,
-            boxShadow: baseShadows,
           );
         case CDKButtonStyle.normal:
         case CDKButtonStyle.destructive:
           return BoxDecoration(
-            color: colors.backgroundSecondary0,
+            color: CDKTheme.grey200,
+            border: Border.all(color: CDKTheme.grey500, width: 1.0),
             borderRadius: radius,
-            boxShadow: baseShadows,
           );
       }
     }
 
     switch (widget.style) {
       case CDKButtonStyle.action:
-        if (runtime.isAppFocused) {
-          return BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: isPressed
-                  ? [colors.accent100, colors.accent]
-                  : [colors.accent300, colors.accent500],
-            ),
-            borderRadius: radius,
-            boxShadow: baseShadows,
-          );
-        }
         return BoxDecoration(
-          color: isPressed ? CDKTheme.grey200 : colors.backgroundSecondary0,
-          border: Border.all(color: colors.backgroundSecondary1),
+          color: isPressed ? colors.accent500 : colors.accent,
+          border: Border.all(color: borderColor, width: borderWidth),
           borderRadius: radius,
-          boxShadow: baseShadows,
         );
       case CDKButtonStyle.destructive:
         return BoxDecoration(
-          color: runtime.isLight
-              ? (isPressed ? CDKTheme.grey50 : CDKTheme.white)
-              : (isPressed ? CDKTheme.grey500 : colors.backgroundSecondary0),
-          border: runtime.isLight
-              ? Border.all(color: CDKTheme.grey70)
-              : Border.all(color: CDKTheme.grey600),
+          color: isPressed ? CDKTheme.grey400 : CDKTheme.white,
+          border: Border.all(color: borderColor, width: borderWidth),
           borderRadius: radius,
-          boxShadow: baseShadows,
         );
       case CDKButtonStyle.normal:
         return BoxDecoration(
-          color: runtime.isLight
-              ? (isPressed ? CDKTheme.grey50 : CDKTheme.white)
-              : (isPressed ? CDKTheme.grey500 : colors.backgroundSecondary0),
-          border: runtime.isLight
-              ? Border.all(color: CDKTheme.grey70)
-              : Border.all(color: CDKTheme.grey600),
+          color: isPressed ? CDKTheme.grey400 : CDKTheme.white,
+          border: Border.all(color: borderColor, width: borderWidth),
           borderRadius: radius,
-          boxShadow: baseShadows,
         );
     }
   }

@@ -109,28 +109,28 @@ class _CDKFieldTextState extends State<CDKFieldText> {
       onSubmitted: widget.onSubmitted,
       padding: const EdgeInsets.fromLTRB(4, 2, 4, 4),
       decoration: BoxDecoration(
-          color: theme.background,
-          borderRadius: borderRadius,
-          border: Border.all(
-            color: widget.enabled
-                ? CDKTheme.grey200
-                : theme.isLight
-                    ? CDKTheme.grey70
-                    : CDKTheme.grey700,
-            width: 1,
+        color: CDKTheme.white,
+        borderRadius: BorderRadius.zero, // Square corners for XP
+        border: Border.all(
+          color: _internalFocusNode.hasFocus ? CDKTheme.black : CDKTheme.grey600,
+          width: _internalFocusNode.hasFocus ? 2.0 : 1.0,
+        ),
+        // Windows XP sunken effect
+        boxShadow: [
+          // Dark shadow on top and left
+          BoxShadow(
+            color: CDKTheme.grey400,
+            offset: const Offset(-1, -1),
+            blurRadius: 0,
           ),
-          boxShadow: _internalFocusNode.hasFocus
-              ? [
-                  BoxShadow(
-                    color: theme.isAppFocused
-                        ? theme.accent200
-                        : CDKTheme.transparent,
-                    spreadRadius: 1.5,
-                    blurRadius: 0.7,
-                    offset: const Offset(0, 0),
-                  )
-                ]
-              : []),
+          // Light shadow on bottom and right
+          BoxShadow(
+            color: CDKTheme.white,
+            offset: const Offset(1, 1),
+            blurRadius: 0,
+          ),
+        ],
+      ),
       placeholder: widget.placeholder,
       style: TextStyle(
           fontSize: widget.textSize,

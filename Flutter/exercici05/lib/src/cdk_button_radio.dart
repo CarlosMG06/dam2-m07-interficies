@@ -115,53 +115,26 @@ class CDKButtonRadioPainter extends CustomPainter {
     double radius = size.width / 2;
     double innerRadius = this.size * 0.4;
     Offset center = Offset(size.width / 2, size.height / 2);
-    Paint paint = Paint();
 
-    if (isSelected && hasAppFocus) {
-      LinearGradient gradient = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [colorAccent200, colorAccent],
-      );
+    // Windows XP style: white background, black border
+    Paint paint = Paint()
+      ..style = PaintingStyle.fill
+      ..color = CDKTheme.white;
+    canvas.drawCircle(center, radius, paint);
 
-      Paint paint = Paint()
-        ..style = PaintingStyle.fill
-        ..shader = gradient
-            .createShader(Rect.fromCircle(center: center, radius: radius));
-
-      canvas.drawCircle(center, radius, paint);
-    } else {
-      // Draw background circle & shadow
-      paint = Paint()
-        ..style = PaintingStyle.fill
-        ..color = colorBackgroundSecondary0;
-      canvas.drawCircle(center, radius, paint);
-
-      drawShadow(canvas, size, center, radius);
-    }
-    // Draw outer circle
-    Color outerColor = CDKTheme.grey;
-    if (!isLightTheme) {
-      outerColor = CDKTheme.grey600;
-    }
+    // Black border
     paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = outerColor;
-
+      ..color = CDKTheme.black;
     canvas.drawCircle(center, radius, paint);
 
     if (isSelected) {
-      Color selectColor = CDKTheme.white;
-      if (isLightTheme && !hasAppFocus) {
-        selectColor = CDKTheme.black;
-      }
+      // Draw black dot
       paint = Paint()
         ..style = PaintingStyle.fill
-        ..color = selectColor;
-
-      canvas.drawCircle(
-          Offset(size.width / 2, size.height / 2), innerRadius / 2, paint);
+        ..color = CDKTheme.black;
+      canvas.drawCircle(center, innerRadius / 2, paint);
     }
   }
 

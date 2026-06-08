@@ -78,7 +78,7 @@ class _CDKAppState extends State<CDKApp> with WidgetsBindingObserver {
     return AnimatedBuilder(
       animation: _themeManager,
       builder: (context, _) {
-        final List<material.ThemeExtension<dynamic>> extensions = [
+        final extensions = <dynamic>[
           _themeManager.colorTokens,
           _themeManager.runtimeTokens,
           CDKTheme.radiusTokens,
@@ -97,11 +97,14 @@ class _CDKAppState extends State<CDKApp> with WidgetsBindingObserver {
                 final baseTheme = material.Theme.of(context);
                 final baseExtensions =
                     baseTheme.extensions.values.toList(growable: true);
-                baseExtensions.addAll(extensions);
+                final mergedExtensions = <dynamic>[];
+                mergedExtensions.addAll(extensions);
+                mergedExtensions.addAll(baseExtensions);
 
                 return material.Theme(
                   data: baseTheme.copyWith(
-                    extensions: baseExtensions,
+                    extensions: mergedExtensions
+                        .cast<material.ThemeExtension<dynamic>>(),
                   ),
                   child: FocusTraversalGroup(
                     policy: ReadingOrderTraversalPolicy(),

@@ -101,68 +101,38 @@ class CDKButtonCheckBoxPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    double borderRadius = 4.0;
     Rect squareRect = Rect.fromCenter(
         center: Offset(size.width / 2, size.height / 2),
         width: size.width,
         height: size.height);
-    RRect roundedSquare =
-        RRect.fromRectAndRadius(squareRect, Radius.circular(borderRadius));
-    Paint paint = Paint();
 
-    if (isSelected && hasAppFocus) {
-      LinearGradient gradient = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [colorAccent200, colorAccent],
-      );
+    // Windows XP style: white background, black border
+    Paint paint = Paint()
+      ..style = PaintingStyle.fill
+      ..color = CDKTheme.white;
+    canvas.drawRect(squareRect, paint);
 
-      paint = Paint()
-        ..style = PaintingStyle.fill
-        ..shader = gradient.createShader(squareRect);
-
-      canvas.drawRRect(roundedSquare, paint);
-    } else {
-      // Draw background square & shadow
-      paint = Paint()
-        ..style = PaintingStyle.fill
-        ..color = colorBackgroundSecondary0;
-      canvas.drawRRect(roundedSquare, paint);
-
-      drawShadow(canvas, size, squareRect);
-    }
-
-    // Draw outer square
-    Color outerColor = CDKTheme.grey;
-    if (!isLightTheme) {
-      outerColor = CDKTheme.grey600;
-    }
+    // Black border
     paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = outerColor;
-
-    canvas.drawRRect(roundedSquare, paint);
+      ..color = CDKTheme.black;
+    canvas.drawRect(squareRect, paint);
 
     if (isSelected) {
-      Color selectColor = CDKTheme.white;
-      if (isLightTheme && !hasAppFocus) {
-        selectColor = CDKTheme.black;
-      }
-      Paint linePaint = Paint()
-        ..color = selectColor
-        ..strokeWidth = 2.0
-        ..style = PaintingStyle.stroke;
+      // Draw checkmark
+      Color selectColor = CDKTheme.black;
+      paint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = selectColor;
 
-      // First line coordinates
-      Offset startLine1 = Offset(size.width * 0.15, size.height * 0.48);
-      Offset endLine1 = Offset(size.width * 0.38, size.height * 0.80);
-      canvas.drawLine(startLine1, endLine1, linePaint);
-
-      // Second line coordinates
-      Offset startLine2 = Offset(size.width * 0.36, size.height * 0.80);
-      Offset endLine2 = Offset(size.width * 0.75, size.height * 0.22);
-      canvas.drawLine(startLine2, endLine2, linePaint);
+      // Simple checkmark path
+      Path checkPath = Path();
+      checkPath.moveTo(size.width * 0.2, size.height * 0.5);
+      checkPath.lineTo(size.width * 0.4, size.height * 0.7);
+      checkPath.lineTo(size.width * 0.8, size.height * 0.3);
+      canvas.drawPath(checkPath, paint);
     }
   }
 

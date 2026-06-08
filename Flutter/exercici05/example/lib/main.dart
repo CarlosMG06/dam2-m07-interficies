@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_cupertino_desktop_kit/flutter_cupertino_desktop_kit.dart';
 import 'package:window_manager/window_manager.dart';
 import 'layout.dart';
+import 'windows_xp_theme.dart';
 
 void main() async {
   // For Linux, macOS and Windows, initialize WindowManager
@@ -17,11 +18,20 @@ void main() async {
     print(e);
   }
 
-  runApp(const CDKApp(
-    defaultAppearance: CDKThemeAppearance.system,
-    defaultColor:
-        "systemBlue", // systemBlue, systemPurple, systemPink, systemRed, systemOrange, systemYellow, systemGreen, systemGray
-    child: Layout(),
+  runApp(Theme(
+    data: ThemeData(extensions: const [
+      customTypographyTokens,
+      customColorTokens,
+      customRadiusTokens,
+      customSpacingTokens,
+      customElevationTokens,
+    ]),
+    child: const CDKApp(
+      defaultAppearance: CDKThemeAppearance.system,
+      defaultColor:
+          "systemBlue", // systemBlue, systemPurple, systemPink, systemRed, systemOrange, systemYellow, systemGreen, systemGray
+      child: Layout(),
+    ),
   ));
 }
 

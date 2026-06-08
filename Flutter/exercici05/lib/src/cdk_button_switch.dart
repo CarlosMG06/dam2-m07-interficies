@@ -85,17 +85,23 @@ class CDKButtonSwitch extends StatelessWidget {
             height: backHeight,
             width: backWidth,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(backRadius),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: runtime.isAppFocused && value
-                    ? activeGradient
-                    : [
-                        colors.backgroundSecondary1,
-                        colors.backgroundSecondary1
-                      ],
-              ),
+              color: value ? colors.accent : CDKTheme.white,
+              border: Border.all(color: CDKTheme.black, width: 1.0),
+              // Windows XP sunken effect
+              boxShadow: [
+                // Dark shadow on top and left
+                BoxShadow(
+                  color: CDKTheme.grey400,
+                  offset: const Offset(-1, -1),
+                  blurRadius: 0,
+                ),
+                // Light shadow on bottom and right
+                BoxShadow(
+                  color: CDKTheme.white,
+                  offset: const Offset(1, 1),
+                  blurRadius: 0,
+                ),
+              ],
             ),
             child: Stack(
               children: [
@@ -108,9 +114,9 @@ class CDKButtonSwitch extends StatelessWidget {
                   child: Container(
                     height: circleSize,
                     width: circleSize,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: CDKTheme.white,
+                    decoration: BoxDecoration(
+                      color: value ? CDKTheme.white : CDKTheme.grey300,
+                      border: Border.all(color: CDKTheme.black, width: 1.0),
                     ),
                   ),
                 ),

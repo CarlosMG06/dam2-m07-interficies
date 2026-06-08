@@ -23,19 +23,19 @@ class CDKThemeNotifier extends InheritedNotifier<CDKTheme> {
     }
     return of(context)?.changeNotifier.colorTokens ??
         const CDKThemeColorTokens(
-          background: CupertinoColors.white,
-          backgroundSecondary0: CupertinoColors.white,
-          backgroundSecondary1: CupertinoColors.systemGrey5,
-          backgroundSecondary2: Color.fromRGBO(245, 245, 245, 1),
-          colorText: CupertinoColors.black,
-          colorTextSecondary: CupertinoColors.white,
-          accent50: Color.fromRGBO(131, 188, 252, 1.0),
-          accent100: Color.fromRGBO(81, 162, 251, 1.0),
-          accent200: Color.fromRGBO(56, 149, 250, 1.0),
-          accent300: Color.fromRGBO(31, 135, 250, 1.0),
-          accent: CupertinoColors.systemBlue,
-          accent500: Color.fromRGBO(5, 110, 224, 1.0),
-          accent600: Color.fromRGBO(5, 98, 199, 1.0),
+          background: Color(0xFFF2F5FB),
+          backgroundSecondary0: Color(0xFFE8F1FB),
+          backgroundSecondary1: Color(0xFFB9D1EA),
+          backgroundSecondary2: Color(0xFFD9E6F2),
+          colorText: Color(0xFF000000),
+          colorTextSecondary: Color(0xFF2B2B2B),
+          accent50: Color(0xFFDDEAF8),
+          accent100: Color(0xFFB8D4F0),
+          accent200: Color(0xFF7AA8DE),
+          accent300: Color(0xFF3167B7),
+          accent: Color(0xFF0A64AD),
+          accent500: Color(0xFF094A8C),
+          accent600: Color(0xFF05326E),
         );
   }
 

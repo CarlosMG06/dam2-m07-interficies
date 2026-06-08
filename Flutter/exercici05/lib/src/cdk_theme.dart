@@ -420,6 +420,7 @@ class CDKTheme extends ChangeNotifier {
   static const Color grey200 = Color.fromRGBO(172, 172, 175, 1.0);
   static const Color grey300 = Color.fromRGBO(157, 157, 161, 1.0);
   static const Color grey = CupertinoColors.systemGrey;
+  static const Color grey400 = grey;
   static const Color grey500 = Color.fromRGBO(127, 127, 133, 1.0);
   static const Color grey600 = Color.fromRGBO(112, 112, 112, 1.0);
   static const Color grey700 = Color.fromRGBO(99, 99, 103, 1.0);

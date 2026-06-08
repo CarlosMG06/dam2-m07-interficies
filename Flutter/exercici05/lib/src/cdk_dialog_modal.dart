@@ -195,20 +195,19 @@ class _CDKDialogModalSurfacePainter extends CustomPainter {
       contentWidth,
       contentHeight,
     );
-    final pathContour = _createRoundedContourPath(contourRect);
 
-    _drawShadow(canvas, pathContour, size);
-
+    // Windows XP style: no shadow, square corners
     final paintBack = Paint()
-      ..color = colorBackground
+      ..color = CDKTheme.white
       ..style = PaintingStyle.fill;
-    canvas.drawPath(pathContour, paintBack);
+    canvas.drawRect(contourRect, paintBack);
 
-    final paintLine = Paint()
-      ..strokeWidth = 0.5
-      ..color = isLightTheme ? CDKTheme.grey200 : CDKTheme.grey500
+    // Thin black border for XP look
+    final paintBorder = Paint()
+      ..strokeWidth = 1.0
+      ..color = CDKTheme.black
       ..style = PaintingStyle.stroke;
-    canvas.drawPath(pathContour, paintLine);
+    canvas.drawRect(contourRect, paintBorder);
   }
 
   void _drawShadow(Canvas canvas, Path path, Size size) {

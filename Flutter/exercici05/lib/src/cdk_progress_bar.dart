@@ -28,7 +28,7 @@ class _CDKProgressBarState extends State<CDKProgressBar>
   late Animation<double> _progressAnimation; // Animació per al progrés
   Timer? _timer;
   final int _animationMillis = 500;
-  final int _animationMillisIndeterminate = 1500;
+  final int _animationMillisIndeterminate = 2500;
 
   @override
   void initState() {
@@ -145,7 +145,8 @@ class _CDKProgressBarState extends State<CDKProgressBar>
                   ? _controller.value
                   : _progressAnimation.value,
               isIndeterminate: widget.isIndeterminate,
-              isIndeterminateAnimating: _controller.isAnimating,
+              isIndeterminateAnimating:
+                  widget.isIndeterminate && widget.isRunning,
               hasAppFocus: theme.isAppFocused),
           child: child,
         );
@@ -183,56 +184,64 @@ class _CDKProgressBarPainter extends CustomPainter {
 
     // Calcula l'alçada i la posició vertical centrada de la barra
     const double barHeight = 6.0;
-    const Radius barHeightHalf = Radius.circular(barHeight / 2);
     final double verticalOffset = (size.height - barHeight) / 2;
+    const double segmentSize = barHeight;
+    const double segmentSpacing = 2.0;
+    const double segmentAdvance = segmentSize + segmentSpacing;
 
-    // Crea rectangles amb els costats arrodonits
-    RRect backgroundRRect = RRect.fromLTRBR(
+    // Dibuixa el fons de la barra
+    Rect backgroundRect = Rect.fromLTWH(
       0,
       verticalOffset,
       size.width,
-      verticalOffset + barHeight,
-      const Radius.circular(barHeight /
-          2), // El radi és la meitat de l'alçada per fer-ho completament arrodonit
+      barHeight,
     );
+    canvas.drawRect(backgroundRect, backgroundPaint);
 
-    double progressWidth =
-        isIndeterminate ? size.width / 4 : size.width * progress;
+    if (isIndeterminate && isIndeterminateAnimating) {
+      const int activeSegmentCount = 3;
+      final int segmentCount = (size.width / segmentAdvance).floor();
+      if (segmentCount > 0) {
+        final int maxStartIndex =
+            (segmentCount - activeSegmentCount).clamp(0, segmentCount - 1);
+        final int startIndex =
+            (maxStartIndex * progress.clamp(0.0, 1.0)).round();
+        final int endIndex =
+            (startIndex + activeSegmentCount).clamp(0, segmentCount);
 
-    // For indeterminate state
-    if (isIndeterminate) {
-      double leftProgressStart = size.width * progress - (size.width / 6);
-      double progressEnd = leftProgressStart + (size.width / 3);
-
-      // Asegurar que el progrés indeterminat no surti dels límits
-      leftProgressStart = leftProgressStart.clamp(0.0, size.width);
-      progressEnd = progressEnd.clamp(0.0, size.width);
-
-      RRect progressRRect = RRect.fromLTRBR(
-        leftProgressStart,
-        verticalOffset,
-        progressEnd,
-        verticalOffset + barHeight,
-        barHeightHalf,
-      );
-
-      // Dibuixa el fons i el progrés
-      canvas.drawRRect(backgroundRRect, backgroundPaint);
-      if (isIndeterminateAnimating) {
-        canvas.drawRRect(progressRRect, progressPaint);
+        for (int i = 0; i < segmentCount; i++) {
+          final double left = i * segmentAdvance;
+          if (i >= startIndex && i < endIndex) {
+            Rect segmentRect = Rect.fromLTWH(
+              left,
+              verticalOffset,
+              segmentSize,
+              barHeight,
+            );
+            canvas.drawRect(segmentRect, progressPaint);
+          }
+        }
       }
-    } else {
-      RRect progressRRect = RRect.fromLTRBR(
-        0,
-        verticalOffset,
-        progressWidth,
-        verticalOffset + barHeight,
-        barHeightHalf,
-      );
-
-      // Dibuixa el fons i el progrés
-      canvas.drawRRect(backgroundRRect, backgroundPaint);
-      canvas.drawRRect(progressRRect, progressPaint);
+    } else if (!isIndeterminate) {
+      final double filledWidth = size.width * progress;
+      final int segmentCount = (size.width / segmentAdvance).ceil();
+      for (int i = 0; i < segmentCount; i++) {
+        double left = i * segmentAdvance;
+        if (left >= filledWidth) {
+          break;
+        }
+        double right = (left + segmentSize).clamp(0.0, size.width);
+        if (left >= right) {
+          continue;
+        }
+        Rect segmentRect = Rect.fromLTWH(
+          left,
+          verticalOffset,
+          right - left,
+          barHeight,
+        );
+        canvas.drawRect(segmentRect, progressPaint);
+      }
     }
   }
 

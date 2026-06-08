@@ -100,6 +100,12 @@ class _CDKPickerSliderState extends State<CDKPickerSlider> {
       value: '${(widget.value * 100).round()}%',
       onIncrease: isEnabled ? () => _stepBy(0.05) : null,
       onDecrease: isEnabled ? () => _stepBy(-0.05) : null,
+      increasedValue: isEnabled
+          ? '${((widget.value + 0.05).clamp(0.0, 1.0) * 100).round()}%'
+          : null,
+      decreasedValue: isEnabled
+          ? '${((widget.value - 0.05).clamp(0.0, 1.0) * 100).round()}%'
+          : null,
       child: FocusableActionDetector(
         enabled: isEnabled,
         mouseCursor:

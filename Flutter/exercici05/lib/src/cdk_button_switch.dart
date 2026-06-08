@@ -38,18 +38,12 @@ class CDKButtonSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = CDKThemeNotifier.colorTokensOf(context);
-    final runtime = CDKThemeNotifier.runtimeTokensOf(context);
 
-    final backRadius = size * 12.0 / 24.0;
     final backHeight = size;
     final backWidth = size * 40.0 / 24.0;
     final circleTop = size * 2.0 / 24.0;
     final circleMovement = size * 16.0 / 24.0;
     final circleSize = size * 20.0 / 24.0;
-
-    final activeGradient = runtime.isLight
-        ? [colors.accent, colors.accent200]
-        : [colors.accent500, colors.accent];
 
     return Semantics(
       button: true,
@@ -85,20 +79,13 @@ class CDKButtonSwitch extends StatelessWidget {
             height: backHeight,
             width: backWidth,
             decoration: BoxDecoration(
-              color: value ? colors.accent : CDKTheme.white,
-              border: Border.all(color: CDKTheme.black, width: 1.0),
-              // Windows XP sunken effect
-              boxShadow: [
-                // Dark shadow on top and left
+              color: value ? colors.accent : const Color(0xFFF2F5FB),
+              border: Border.all(color: CDKTheme.grey600, width: 1.0),
+              borderRadius: BorderRadius.circular(6.0),
+              boxShadow: const [
                 BoxShadow(
-                  color: CDKTheme.grey400,
-                  offset: const Offset(-1, -1),
-                  blurRadius: 0,
-                ),
-                // Light shadow on bottom and right
-                BoxShadow(
-                  color: CDKTheme.white,
-                  offset: const Offset(1, 1),
+                  color: Color(0x11000000),
+                  offset: Offset(0, 1),
                   blurRadius: 0,
                 ),
               ],
@@ -115,8 +102,16 @@ class CDKButtonSwitch extends StatelessWidget {
                     height: circleSize,
                     width: circleSize,
                     decoration: BoxDecoration(
-                      color: value ? CDKTheme.white : CDKTheme.grey300,
-                      border: Border.all(color: CDKTheme.black, width: 1.0),
+                      color: CDKTheme.white,
+                      border: Border.all(color: CDKTheme.grey600, width: 1.0),
+                      borderRadius: BorderRadius.circular(4.0),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x11000000),
+                          offset: Offset(0, 1),
+                          blurRadius: 0,
+                        ),
+                      ],
                     ),
                   ),
                 ),

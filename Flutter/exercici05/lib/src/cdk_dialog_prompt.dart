@@ -172,13 +172,7 @@ class _CDKDialogPromptState extends State<CDKDialogPrompt> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (widget.title != null && widget.title!.isNotEmpty) ...[
-                    CDKText(
-                      widget.title!,
-                      role: CDKTextRole.title,
-                    ),
-                    SizedBox(height: spacing.md),
-                  ],
+                  // Title is rendered in the modal title bar now.
                   if (widget.message != null && widget.message!.isNotEmpty) ...[
                     CDKText(
                       widget.message!,

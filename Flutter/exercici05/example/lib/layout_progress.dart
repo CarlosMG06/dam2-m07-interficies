@@ -68,7 +68,7 @@ class _LayoutProgressState extends State<LayoutProgress> {
             Padding(
                 padding: const EdgeInsets.all(8),
                 child: CDKButton(
-                  style: CDKButtonStyle.normal,
+                  style: CDKButtonStyle.action,
                   onPressed: () {
                     _increaseProgressL();
                   },
@@ -91,7 +91,7 @@ class _LayoutProgressState extends State<LayoutProgress> {
             Padding(
                 padding: const EdgeInsets.all(8),
                 child: CDKButton(
-                  style: CDKButtonStyle.normal,
+                  style: CDKButtonStyle.action,
                   onPressed: () {
                     _toggleIndeterminateL();
                   },
@@ -119,7 +119,7 @@ class _LayoutProgressState extends State<LayoutProgress> {
             Padding(
                 padding: const EdgeInsets.all(8),
                 child: CDKButton(
-                  style: CDKButtonStyle.normal,
+                  style: CDKButtonStyle.action,
                   onPressed: () {
                     _increaseProgressC();
                   },
@@ -142,7 +142,7 @@ class _LayoutProgressState extends State<LayoutProgress> {
             Padding(
                 padding: const EdgeInsets.all(8),
                 child: CDKButton(
-                  style: CDKButtonStyle.normal,
+                  style: CDKButtonStyle.action,
                   onPressed: () {
                     _toggleIndeterminateC();
                   },

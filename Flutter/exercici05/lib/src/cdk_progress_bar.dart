@@ -198,50 +198,49 @@ class _CDKProgressBarPainter extends CustomPainter {
     );
     canvas.drawRect(backgroundRect, backgroundPaint);
 
+    Paint segmentBorderPaint = Paint()
+      ..color = CDKTheme.grey600
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+
+    final int segmentCount = (size.width / segmentAdvance).floor();
+    if (segmentCount == 0) {
+      return;
+    }
+
+    List<bool> activeSegments = List<bool>.filled(segmentCount, false);
     if (isIndeterminate && isIndeterminateAnimating) {
       const int activeSegmentCount = 3;
-      final int segmentCount = (size.width / segmentAdvance).floor();
-      if (segmentCount > 0) {
-        final int maxStartIndex =
-            (segmentCount - activeSegmentCount).clamp(0, segmentCount - 1);
-        final int startIndex =
-            (maxStartIndex * progress.clamp(0.0, 1.0)).round();
-        final int endIndex =
-            (startIndex + activeSegmentCount).clamp(0, segmentCount);
-
-        for (int i = 0; i < segmentCount; i++) {
-          final double left = i * segmentAdvance;
-          if (i >= startIndex && i < endIndex) {
-            Rect segmentRect = Rect.fromLTWH(
-              left,
-              verticalOffset,
-              segmentSize,
-              barHeight,
-            );
-            canvas.drawRect(segmentRect, progressPaint);
-          }
-        }
+      final int maxStartIndex =
+          (segmentCount - activeSegmentCount).clamp(0, segmentCount - 1);
+      final int startIndex = (maxStartIndex * progress.clamp(0.0, 1.0)).round();
+      final int endIndex =
+          (startIndex + activeSegmentCount).clamp(0, segmentCount);
+      for (int i = startIndex; i < endIndex; i++) {
+        activeSegments[i] = true;
       }
     } else if (!isIndeterminate) {
       final double filledWidth = size.width * progress;
-      final int segmentCount = (size.width / segmentAdvance).ceil();
-      for (int i = 0; i < segmentCount; i++) {
-        double left = i * segmentAdvance;
-        if (left >= filledWidth) {
-          break;
-        }
-        double right = (left + segmentSize).clamp(0.0, size.width);
-        if (left >= right) {
-          continue;
-        }
-        Rect segmentRect = Rect.fromLTWH(
-          left,
-          verticalOffset,
-          right - left,
-          barHeight,
-        );
-        canvas.drawRect(segmentRect, progressPaint);
+      final int activeCount = (filledWidth / segmentAdvance).ceil();
+      for (int i = 0; i < activeCount && i < segmentCount; i++) {
+        activeSegments[i] = true;
       }
+    }
+
+    for (int i = 0; i < segmentCount; i++) {
+      final double left = i * segmentAdvance;
+      Rect segmentRect = Rect.fromLTWH(
+        left,
+        verticalOffset,
+        segmentSize,
+        barHeight,
+      );
+
+      Paint fillPaint = Paint()
+        ..color = activeSegments[i] ? progressPaint.color : backgroundColor
+        ..style = PaintingStyle.fill;
+      canvas.drawRect(segmentRect, fillPaint);
+      canvas.drawRect(segmentRect, segmentBorderPaint);
     }
   }
 

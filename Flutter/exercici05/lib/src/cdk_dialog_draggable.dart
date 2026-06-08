@@ -14,6 +14,8 @@ class CDKDialogDraggable extends StatefulWidget {
   final bool isAnimated;
   final bool isTranslucent;
   final VoidCallback? onHide;
+  final String? title;
+  final bool showCloseButton;
   final Widget child;
 
   const CDKDialogDraggable({
@@ -22,6 +24,8 @@ class CDKDialogDraggable extends StatefulWidget {
     this.isAnimated = false,
     this.isTranslucent = false,
     this.onHide,
+    this.title,
+    this.showCloseButton = true,
     required this.child,
   });
 
@@ -185,6 +189,9 @@ class _CDKDialogDraggableState extends State<CDKDialogDraggable>
     Widget dialogContents = Container(
       key: childKey,
       decoration: BoxDecoration(
+        color: widget.isTranslucent
+            ? const Color(0x99FFFFFF)
+            : const Color(0xFFFFFFFF),
         borderRadius: BorderRadius.circular(8.0),
       ),
       child: widget.child,
@@ -202,20 +209,20 @@ class _CDKDialogDraggableState extends State<CDKDialogDraggable>
                 child: Container(),
               ),
               Positioned(
-                  top: 8,
-                  left: 8,
-                  child: !widget.isTranslucent
-                      ? dialogContents
-                      : ClipPath(
-                          clipper: CDKPopoverClipper(
-                              pathClip), // Aplica el clip aquí
-                          child: BackdropFilter(
-                            filter: ImageFilter.blur(
-                                sigmaX: 7.5,
-                                sigmaY: 7.5), // Efecte de difuminat
-                            child: dialogContents,
-                          ),
-                        ))
+                top: 8,
+                left: 8,
+                child: !widget.isTranslucent
+                    ? dialogContents
+                    : ClipPath(
+                        clipper:
+                            CDKPopoverClipper(pathClip), // Aplica el clip aquí
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(
+                              sigmaX: 7.5, sigmaY: 7.5), // Efecte de difuminat
+                          child: dialogContents,
+                        ),
+                      ),
+              ),
             ],
           );
 
@@ -245,6 +252,71 @@ class _CDKDialogDraggableState extends State<CDKDialogDraggable>
                             )
                           : dialogWithDecorations,
                     ))),
+            // XP title bar overlay
+            if (widget.title != null && widget.title!.isNotEmpty)
+              Positioned(
+                left: position.dx,
+                top: position.dy,
+                width: width,
+                height: 28.0,
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: widget.isTranslucent
+                          ? [Color(0xCC0B57A3), Color(0xCC2B86D6)]
+                          : [Color(0xFF0B57A3), Color(0xFF2B86D6)],
+                    ),
+                    borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(8.0),
+                      topRight: Radius.circular(8.0),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      const SizedBox(width: 8.0),
+                      Expanded(
+                        child: Text(
+                          widget.title!,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Color(0xFFFFFFFF),
+                            fontSize: 13.0,
+                            fontWeight: FontWeight.w500,
+                            height: 1.3,
+                          ),
+                        ),
+                      ),
+                      if (widget.showCloseButton)
+                        GestureDetector(
+                          behavior: HitTestBehavior.translucent,
+                          onTap: widget.onHide,
+                          child: Container(
+                            width: 28.0,
+                            height: 20.0,
+                            margin: const EdgeInsets.only(right: 8.0),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFE81123),
+                              borderRadius: BorderRadius.circular(3.0),
+                              border:
+                                  Border.all(color: const Color(0xFF7A0B12)),
+                            ),
+                            alignment: Alignment.center,
+                            child: const Text(
+                              '×',
+                              style: TextStyle(
+                                color: Color(0xFFFFFFFF),
+                                fontSize: 14,
+                                height: 1.0,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
           ]);
   }
 }

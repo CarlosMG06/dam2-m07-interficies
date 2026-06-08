@@ -37,19 +37,19 @@ const customTypographyTokens = CDKThemeTypographyTokens(
 
 // Windows XP Color Scheme
 const customColorTokens = CDKThemeColorTokens(
-  background: Color(0xFFF2F5FB),
-  backgroundSecondary0: Color(0xFFE8F1FB),
-  backgroundSecondary1: Color(0xFFB9D1EA),
-  backgroundSecondary2: Color(0xFFD9E6F2),
+  background: Color(0xFFF4F8FF),
+  backgroundSecondary0: Color(0xFFFFFFFF),
+  backgroundSecondary1: Color(0xFFE6F1FE),
+  backgroundSecondary2: Color(0xFFDAE8F6),
   colorText: Color(0xFF000000),
-  colorTextSecondary: Color(0xFF2B2B2B),
-  accent50: Color(0xFFDDEAF8),
-  accent100: Color(0xFFB8D4F0),
-  accent200: Color(0xFF7AA8DE),
-  accent300: Color(0xFF3167B7),
-  accent: Color(0xFF0A64AD),
-  accent500: Color(0xFF094A8C),
-  accent600: Color(0xFF05326E),
+  colorTextSecondary: Color(0xFF2E2E2E),
+  accent50: Color(0xFFE7F0FF),
+  accent100: Color(0xFFC3DAFF),
+  accent200: Color(0xFF7DA9E5),
+  accent300: Color(0xFF4A80D0),
+  accent: Color(0xFF1E67C8),
+  accent500: Color(0xFF134F9F),
+  accent600: Color(0xFF0C3D75),
 );
 
 // Windows XP Border Radius (minimal rounding)

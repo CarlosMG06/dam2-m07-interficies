@@ -110,23 +110,20 @@ class _CDKFieldTextState extends State<CDKFieldText> {
       padding: const EdgeInsets.fromLTRB(4, 2, 4, 4),
       decoration: BoxDecoration(
         color: CDKTheme.white,
-        borderRadius: BorderRadius.zero, // Square corners for XP
+        borderRadius: borderRadius,
         border: Border.all(
-          color: _internalFocusNode.hasFocus ? CDKTheme.black : CDKTheme.grey600,
-          width: _internalFocusNode.hasFocus ? 2.0 : 1.0,
+          color: _internalFocusNode.hasFocus ? theme.accent : CDKTheme.grey500,
+          width: 1.0,
         ),
-        // Windows XP sunken effect
-        boxShadow: [
-          // Dark shadow on top and left
+        boxShadow: const [
           BoxShadow(
-            color: CDKTheme.grey400,
-            offset: const Offset(-1, -1),
+            color: Color(0xFFEDF4FF),
+            offset: Offset(-1, -1),
             blurRadius: 0,
           ),
-          // Light shadow on bottom and right
           BoxShadow(
-            color: CDKTheme.white,
-            offset: const Offset(1, 1),
+            color: Color(0xFFFFFFFF),
+            offset: Offset(1, 1),
             blurRadius: 0,
           ),
         ],
@@ -135,10 +132,8 @@ class _CDKFieldTextState extends State<CDKFieldText> {
       style: TextStyle(
           fontSize: widget.textSize,
           color: widget.enabled
-              ? theme.colorText
-              : theme.isLight
-                  ? CDKTheme.grey100
-                  : CDKTheme.grey700),
+              ? CDKTheme.black
+              : (theme.isLight ? CDKTheme.grey100 : CDKTheme.grey700)),
       prefix: widget.prefixIcon == null
           ? null
           : Icon(widget.prefixIcon, color: CDKTheme.grey),

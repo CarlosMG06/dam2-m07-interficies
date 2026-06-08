@@ -75,6 +75,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
       isTranslucent: translucent,
       showBackgroundShade: shaded,
       controller: controller,
+      title: 'Modal Title',
       onHide: () {
         // ignore: avoid_print
         print("hide modal");
@@ -85,7 +86,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text("Modal:", style: TextStyle(fontSize: 16)),
-            const SizedBox(width: 300, height: 300),
+            const SizedBox(width: 300, height: 30),
             const SizedBox(height: 10),
             GestureDetector(
               onTap: () {
@@ -114,6 +115,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
       isAnimated: animated,
       isTranslucent: translucent,
       controller: controller,
+      title: 'Draggable Title',
       onHide: () {
         // ignore: avoid_print
         print("hide draggable");
@@ -311,7 +313,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorPopover0,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showPopover(
@@ -323,7 +325,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorPopover1,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showPopover(
@@ -335,7 +337,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorPopover2,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showPopover(
@@ -347,7 +349,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorPopover3,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showPopover(context, _anchorPopover3, theme, true, true, true);
@@ -360,7 +362,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
         Padding(
             padding: const EdgeInsets.all(8),
             child: CDKButton(
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showModal(context, theme, false, false, false);
@@ -370,7 +372,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
         Padding(
             padding: const EdgeInsets.all(8),
             child: CDKButton(
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showModal(context, theme, true, false, false);
@@ -380,7 +382,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
         Padding(
             padding: const EdgeInsets.all(8),
             child: CDKButton(
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showModal(context, theme, false, true, false);
@@ -390,7 +392,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
         Padding(
             padding: const EdgeInsets.all(8),
             child: CDKButton(
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showModal(context, theme, true, true, false);
@@ -400,7 +402,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
         Padding(
             padding: const EdgeInsets.all(8),
             child: CDKButton(
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showModal(context, theme, false, false, true);
@@ -415,7 +417,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorDraggable0,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showDraggable(context, _anchorDraggable0, theme, false, false);
@@ -426,7 +428,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorDraggable1,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showDraggable(context, _anchorDraggable1, theme, true, false);
@@ -437,7 +439,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorDraggable2,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showDraggable(context, _anchorDraggable2, theme, false, true);
@@ -448,7 +450,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorDraggable3,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showDraggable(context, _anchorDraggable3, theme, true, true);
@@ -462,7 +464,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorArrowed0,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showPopoverArrowed(
@@ -474,7 +476,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorArrowed1,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showPopoverArrowed(
@@ -486,7 +488,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorArrowed2,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showPopoverArrowed(
@@ -498,7 +500,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorArrowed3,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showPopoverArrowed(
@@ -513,7 +515,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
             padding: const EdgeInsets.all(8),
             child: CDKButton(
               key: _anchorPopoverSlider,
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () {
                 _showDialogArrowedSlider(context, _anchorPopoverSlider, theme);
@@ -537,7 +539,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
           Padding(
             padding: const EdgeInsets.all(8),
             child: CDKButton(
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () async {
                 await _showConfirmDialog(context, destructive: false);
@@ -548,7 +550,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
           Padding(
             padding: const EdgeInsets.all(8),
             child: CDKButton(
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () async {
                 await _showConfirmDialog(context, destructive: true);
@@ -559,7 +561,7 @@ class _LayoutDialogsState extends State<LayoutDialogs> {
           Padding(
             padding: const EdgeInsets.all(8),
             child: CDKButton(
-              style: CDKButtonStyle.normal,
+              style: CDKButtonStyle.action,
               isLarge: false,
               onPressed: () async {
                 await _showPromptDialog(context);

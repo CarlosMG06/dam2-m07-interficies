@@ -132,6 +132,7 @@ class CDKDialogsManager {
     VoidCallback? onHide,
     CDKDialogController? controller,
     required Widget child,
+    String? title,
   }) {
     _showDialog(
       context: context,
@@ -148,6 +149,7 @@ class CDKDialogsManager {
         isAnimated: isAnimated,
         animateContentResize: animateContentResize,
         isTranslucent: isTranslucent,
+        title: title,
         onHide: requestClose,
         child: child,
       ),
@@ -179,6 +181,7 @@ class CDKDialogsManager {
 
     showModal(
       key: key,
+      title: title,
       context: context,
       isAnimated: isAnimated,
       isTranslucent: isTranslucent,
@@ -197,7 +200,7 @@ class CDKDialogsManager {
       },
       child: CDKDialogConfirm(
         onRequestClose: controller.close,
-        title: title,
+        title: null,
         message: message,
         confirmLabel: confirmLabel,
         cancelLabel: cancelLabel,
@@ -244,6 +247,7 @@ class CDKDialogsManager {
 
     showModal(
       key: key,
+      title: title,
       context: context,
       isAnimated: isAnimated,
       isTranslucent: isTranslucent,
@@ -261,7 +265,7 @@ class CDKDialogsManager {
       },
       child: CDKDialogPrompt(
         onRequestClose: controller.close,
-        title: title,
+        title: null,
         message: message,
         placeholder: placeholder,
         initialValue: initialValue,
@@ -284,6 +288,7 @@ class CDKDialogsManager {
     Key? key,
     required BuildContext context,
     required GlobalKey anchorKey,
+    String? title,
     bool isAnimated = false,
     bool isTranslucent = false,
     bool dismissOnEscape = true,
@@ -312,6 +317,7 @@ class CDKDialogsManager {
       builder: (requestClose) => CDKDialogDraggable(
         key: key,
         anchorKey: anchorKey,
+        title: title,
         isAnimated: isAnimated,
         isTranslucent: isTranslucent,
         onHide: requestClose,

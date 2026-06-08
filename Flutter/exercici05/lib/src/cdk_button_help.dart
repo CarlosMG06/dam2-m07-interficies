@@ -51,23 +51,23 @@ class _CDKButtonHelpState extends State<CDKButtonHelp> {
       onTap: widget.onPressed,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: _isPressed
-              ? theme.isLight
-                  ? CDKTheme.grey50
-                  : CDKTheme.grey500
-              : theme.backgroundSecondary0,
           shape: BoxShape.circle,
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: _isPressed
+                ? [const Color(0xCC0B57A3), const Color(0xCC2B86D6)]
+                : [const Color(0xFF0B57A3), const Color(0xFF2B86D6)],
+          ),
+          border: Border.all(color: const Color(0xFFFFFFFF), width: 2.0),
           boxShadow: [
             BoxShadow(
-              color: theme.colorText.withValues(alpha: 0.1),
+              color: theme.colorText.withValues(alpha: 0.08),
               spreadRadius: 0,
               blurRadius: 1,
               offset: const Offset(0, 1),
             ),
           ],
-          border: theme.isLight
-              ? Border.all(color: CDKTheme.grey70)
-              : Border.all(color: CDKTheme.grey600),
         ),
         child: Container(
           width: widget.size,
@@ -77,8 +77,8 @@ class _CDKButtonHelpState extends State<CDKButtonHelp> {
             '?',
             style: TextStyle(
               fontSize: widget.size / 1.5,
-              color: theme.colorText,
-              fontWeight: FontWeight.w300,
+              color: const Color(0xFFFFFFFF),
+              fontWeight: FontWeight.w500,
             ),
           ),
         ),

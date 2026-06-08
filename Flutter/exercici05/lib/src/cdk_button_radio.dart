@@ -35,8 +35,6 @@ class CDKButtonRadio extends StatelessWidget {
             size: Size(size, size),
             painter: CDKButtonRadioPainter(
               colorAccent: theme.accent,
-              colorAccent200: theme.accent200,
-              colorBackgroundSecondary0: theme.backgroundSecondary0,
               isSelected: isSelected,
               hasAppFocus: theme.isAppFocused,
               size: size,
@@ -63,8 +61,6 @@ class CDKButtonRadio extends StatelessWidget {
 
 class CDKButtonRadioPainter extends CustomPainter {
   final Color colorAccent;
-  final Color colorAccent200;
-  final Color colorBackgroundSecondary0;
   final bool isSelected;
   final bool hasAppFocus;
   final double size;
@@ -72,77 +68,46 @@ class CDKButtonRadioPainter extends CustomPainter {
 
   CDKButtonRadioPainter({
     required this.colorAccent,
-    required this.colorAccent200,
-    required this.colorBackgroundSecondary0,
     required this.isSelected,
     required this.hasAppFocus,
     required this.size,
     required this.isLightTheme,
   });
 
-  void drawShadow(Canvas canvas, Size size, Offset center, double radius) {
-    // Defineix el path per al cercle
-    Path circlePath = Path()
-      ..addOval(Rect.fromCircle(center: center, radius: radius));
-
-    // Restringeix el dibuix de l'ombra al cercle
-    canvas.clipPath(circlePath);
-
-    // Pintura per a l'ombra
-    Paint shadowPaint = Paint();
-    Offset shadowOffset = const Offset(0, 0);
-    if (isLightTheme) {
-      shadowOffset = const Offset(0, -10);
-      shadowPaint = Paint()
-        ..color = CDKTheme.black.withValues(alpha: 0.25)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10);
-    } else {
-      shadowOffset = const Offset(0, -8);
-      shadowPaint = Paint()
-        ..color = CDKTheme.black.withValues(alpha: 0.5)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
-    }
-
-    // Dibuixar l'ombra
-    canvas.drawCircle(center + shadowOffset, radius, shadowPaint);
-
-    // Torna a establir el clip per a dibuixar la resta
-    canvas.clipRect(Rect.fromLTWH(0, 0, size.width, size.height));
-  }
-
   @override
   void paint(Canvas canvas, Size size) {
     double radius = size.width / 2;
-    double innerRadius = this.size * 0.4;
+    double innerRadius = size.width * 0.32;
     Offset center = Offset(size.width / 2, size.height / 2);
 
-    // Windows XP style: white background, black border
     Paint paint = Paint()
       ..style = PaintingStyle.fill
       ..color = CDKTheme.white;
     canvas.drawCircle(center, radius, paint);
 
-    // Black border
     paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = CDKTheme.black;
+      ..color = hasAppFocus ? colorAccent : CDKTheme.grey600;
     canvas.drawCircle(center, radius, paint);
 
     if (isSelected) {
-      // Draw black dot
       paint = Paint()
         ..style = PaintingStyle.fill
-        ..color = CDKTheme.black;
-      canvas.drawCircle(center, innerRadius / 2, paint);
+        ..color = colorAccent;
+      canvas.drawCircle(center, innerRadius, paint);
+
+      paint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = CDKTheme.white;
+      canvas.drawCircle(center, innerRadius, paint);
     }
   }
 
   @override
   bool shouldRepaint(covariant CDKButtonRadioPainter oldDelegate) {
     return oldDelegate.colorAccent != colorAccent ||
-        oldDelegate.colorAccent200 != colorAccent200 ||
-        oldDelegate.colorBackgroundSecondary0 != colorBackgroundSecondary0 ||
         oldDelegate.isSelected != isSelected ||
         oldDelegate.hasAppFocus != hasAppFocus ||
         oldDelegate.isLightTheme != isLightTheme ||

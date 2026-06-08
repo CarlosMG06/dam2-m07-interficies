@@ -126,13 +126,7 @@ class _CDKDialogConfirmState extends State<CDKDialogConfirm> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (widget.title != null && widget.title!.isNotEmpty) ...[
-                    CDKText(
-                      widget.title!,
-                      role: CDKTextRole.title,
-                    ),
-                    SizedBox(height: spacing.md),
-                  ],
+                  // Title is rendered in the modal title bar now.
                   CDKText(
                     widget.message,
                     role: CDKTextRole.body,

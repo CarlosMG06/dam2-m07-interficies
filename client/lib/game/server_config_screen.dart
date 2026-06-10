@@ -99,115 +99,118 @@ class _ServerConfigScreenState extends State<ServerConfigScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: Center(
-        child: SizedBox(
-          width: 360,
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Title
-                const Text(
-                  'BATTLE ROYALE',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 4,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Server configuration',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white54,
-                    fontSize: 13,
-                    letterSpacing: 1,
-                  ),
-                ),
-                const SizedBox(height: 48),
-
-                // Host
-                _label('Host'),
-                const SizedBox(height: 6),
-                _field(
-                  controller: _hostController,
-                  hint: 'e.g. 192.168.1.10 or localhost',
-                  validator: _validateHost,
-                  keyboardType: TextInputType.url,
-                ),
-                const SizedBox(height: 20),
-
-                // Port
-                _label('Port'),
-                const SizedBox(height: 6),
-                _field(
-                  controller: _portController,
-                  hint: '8080',
-                  validator: _validatePort,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                ),
-                const SizedBox(height: 20),
-
-                // Player name
-                _label('Player name'),
-                const SizedBox(height: 6),
-                _field(
-                  controller: _namController,
-                  hint: 'Your in-game name',
-                  validator: _validateName,
-                  maxLength: 16,
-                ),
-                const SizedBox(height: 36),
-
-                // Error message
-                if (_errorMessage != null) ...[
-                  Text(
-                    _errorMessage!,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20.0),
+          child: SizedBox(
+            width: 360,
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Title
+                  const Text(
+                    'BATTLE ROYALE',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.redAccent, fontSize: 13),
-                  ),
-                  const SizedBox(height: 16),
-                ],
-
-                // Connect button
-                SizedBox(
-                  height: 48,
-                  child: ElevatedButton(
-                    onPressed: _connecting ? null : _connect,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: Colors.black,
-                      disabledBackgroundColor: Colors.white24,
-                      disabledForegroundColor: Colors.black45,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      elevation: 0,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 4,
                     ),
-                    child: _connecting
-                        ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.black54,
-                            ),
-                          )
-                        : const Text(
-                            'CONNECT',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 2,
-                            ),
-                          ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Server configuration',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white54,
+                      fontSize: 13,
+                      letterSpacing: 1,
+                    ),
+                  ),
+                  const SizedBox(height: 48),
+
+                  // Host
+                  _label('Host'),
+                  const SizedBox(height: 6),
+                  _field(
+                    controller: _hostController,
+                    hint: 'e.g. 192.168.1.10 or localhost',
+                    validator: _validateHost,
+                    keyboardType: TextInputType.url,
+                  ),
+                  const SizedBox(height: 20),
+
+                  // Port
+                  _label('Port'),
+                  const SizedBox(height: 6),
+                  _field(
+                    controller: _portController,
+                    hint: '8080',
+                    validator: _validatePort,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  ),
+                  const SizedBox(height: 20),
+
+                  // Player name
+                  _label('Player name'),
+                  const SizedBox(height: 6),
+                  _field(
+                    controller: _namController,
+                    hint: 'Your in-game name',
+                    validator: _validateName,
+                    maxLength: 16,
+                  ),
+                  const SizedBox(height: 36),
+
+                  // Error message
+                  if (_errorMessage != null) ...[
+                    Text(
+                      _errorMessage!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.redAccent, fontSize: 13),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+
+                  // Connect button
+                  SizedBox(
+                    height: 48,
+                    child: ElevatedButton(
+                      onPressed: _connecting ? null : _connect,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+                        disabledBackgroundColor: Colors.white24,
+                        disabledForegroundColor: Colors.black45,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        elevation: 0,
+                      ),
+                      child: _connecting
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.black54,
+                              ),
+                            )
+                          : const Text(
+                              'CONNECT',
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 2,
+                              ),
+                            ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
